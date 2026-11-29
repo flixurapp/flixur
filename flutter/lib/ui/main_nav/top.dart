@@ -107,9 +107,8 @@ class const MainNavTop({super.key}) extends HookWidget {
                       if (moreMenuItems.isNotEmpty)
                         ValueListenableBuilder(
                           valueListenable: MainNavWrapper.activeSection,
-                          builder: (context, _, _) => ListenableBuilder(
-                            listenable: router.routerDelegate,
-                            builder: (context, _) {
+                          builder: (context, _, _) => _RouteListener(
+                            builder: (context) {
                               // drop button on setup pages
                               if (testSetupRoute(
                                 router
@@ -166,6 +165,34 @@ class const MainNavTop({super.key}) extends HookWidget {
       ),
     );
   }
+}
+
+/// Listens to route changes and re-renders.
+class const _RouteListener({
+  required final Widget Function(BuildContext context) builder,
+}) extends StatefulWidget {
+  @override
+  State<_RouteListener> createState() => _RouteListenerState();
+}
+
+class _RouteListenerState extends State<_RouteListener> {
+  @override
+  void initState() {
+    super.initState();
+    router.routerDelegate.addListener(_onRouteChanged);
+  }
+
+  @override
+  void dispose() {
+    router.routerDelegate.removeListener(_onRouteChanged);
+    super.dispose();
+  }
+
+  void _onRouteChanged() => scheduleMicrotask(() {
+    if (mounted) setState(() {});
+  });
+  @override
+  Widget build(BuildContext context) => widget.builder(context);
 }
 
 class const _MainNavTopButton({
