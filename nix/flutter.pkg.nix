@@ -12,6 +12,6 @@ flutter.buildFlutterApplication {
   src = ../flutter;
   pubspecLock = lib.importJSON ../flutter/pubspec.lock.json;
   # hashes for git-sourced pub dependencies (see pubspec.lock.json)
-  gitHashes.iconify_design = "sha256-2i8MA5B6NXCr93oZqcnQJ0Ajz9Un0emMC1ayn1A//MA=";
+  gitHashes.adaptive_palette = "sha256-j9sVrgw8/UvW7oIJ/lNuzPCZjoiTVWovvI7Rq26RYG8=";
   nativeBuildInputs = [ pkgConfigShim ];
 }

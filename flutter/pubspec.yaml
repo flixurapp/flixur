@@ -10,8 +10,8 @@ environment:
 dependencies:
   adaptive_palette:
     git:
-      url: https://github.com/itzTheMeow/adaptive_palette.git
-      ref: 3fa190c04205b6118fb5316422d9260b40564a2f
+      url: https://github.com/HardikSJain/adaptive_palette.git
+      ref: 6ce72d42da0f15e8b9d8cc08b541726c1b6445cf
   built_value: ^8.13.0
   collection: ^1.19.1
   device_info_plus: ^13.2.0
@@ -29,10 +29,7 @@ dependencies:
   go_router: ^18.1.3
   hive_ce: ^2.23.3
   hive_ce_flutter: ^2.5.0
-  iconify_design:
-    git:
-      url: https://github.com/itzTheMeow/iconify_design_flutter.git
-      ref: 722153c628a2bd8b7a9fd74f8f9a8010bd2704c5
+  iconify_design: ^1.0.4
   material_ui: ^1.10.0
   openapi:
     path: ./openapi
