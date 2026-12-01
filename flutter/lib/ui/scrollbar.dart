@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:ui" show clampDouble, lerpDouble;
 
 import "package:flixur/titlebar.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/gestures.dart";
 import "package:flutter/services.dart" show HapticFeedback;
 import "package:material_ui/material_ui.dart";
@@ -34,6 +35,17 @@ class const AppScrollBehavior() extends MaterialScrollBehavior {
       child: child,
     );
   }
+}
+
+/// Scroll behavior that dismisses the keyboard while scrolling on touch.
+class const AppKeyboardDismissScrollBehavior() extends AppScrollBehavior {
+  @override
+  ScrollViewKeyboardDismissBehavior getKeyboardDismissBehavior(
+    BuildContext context,
+  ) => switch (defaultTargetPlatform) {
+    .android || .iOS => ScrollViewKeyboardDismissBehavior.onDrag,
+    _ => super.getKeyboardDismissBehavior(context),
+  };
 }
 
 /// Custom app scrollbar.

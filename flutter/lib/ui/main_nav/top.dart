@@ -1,6 +1,7 @@
 import "dart:async";
 
 import "package:flixur/api.dart";
+import "package:flixur/hooks.dart";
 import "package:flixur/router.dart" show router, testSetupRoute;
 import "package:flixur/settings.dart";
 import "package:flixur/storage.dart";
@@ -22,6 +23,7 @@ class const MainNavTop({super.key}) extends HookWidget {
   Widget build(BuildContext context) {
     useListenable(TitlebarManager.enabledNotifier);
     useStream(useMemoized(() => Storage.watch(.sessionToken), const []));
+    useSettings(const ["ui.navigation.shownSections"]);
 
     final colors = context.colors;
     final height = context.isLandscape ? 38.0 : 44.0;

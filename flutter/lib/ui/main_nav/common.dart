@@ -146,16 +146,26 @@ class const MainNavWrapper({
   /// The current page/window title.
   static final ValueNotifier<String> pageTitle = _createMainNavTitle();
 
-  static List<MainNavSection> get shownSections => resolveMainNavSections(
-    Settings.getValue<List<String>>("ui.navigation.shownSections"),
-  );
+  static const defaultShownSections = [
+    "home",
+    "library",
+    "search",
+    "activity",
+    "explore",
+  ];
+
+  /// IDs of sections shown in the main nav.
+  static List<String> get shownSectionIDs =>
+      Settings.get<List<String>>("ui.navigation.shownSections") ??
+      defaultShownSections;
+
+  static List<MainNavSection> get shownSections =>
+      resolveMainNavSections(shownSectionIDs);
 
   /// Sections not shown in the main nav with the current setting.
   static List<MainNavSection> get hiddenSections => resolveMainNavSections([
     for (final section in mainNavSections)
-      if (!Settings.getValue<List<String>>("ui.navigation.shownSections")
-          .contains(section.name))
-        section.name,
+      if (!shownSectionIDs.contains(section.name)) section.name,
   ]);
 
   MainNavIDs? get selected => sectionIDFromBranch(navShell.currentIndex);
@@ -164,15 +174,22 @@ class const MainNavWrapper({
   Widget build(BuildContext context) {
     _syncActiveSection();
 
+    // top nav handles the safe area, so pages shouldnt pad themselves
+    final shell = MediaQuery.removePadding(
+      context: context,
+      removeTop: true,
+      child: navShell,
+    );
+
     // landscape gets a side navbar instead of the bottom one
     final content = context.isLandscape
         ? Row(
             children: [
               MainNavRail(parent: this, onSelected: _onSelect),
-              Expanded(child: navShell),
+              Expanded(child: shell),
             ],
           )
-        : navShell;
+        : shell;
 
     final body = Stack(
       fit: .expand,

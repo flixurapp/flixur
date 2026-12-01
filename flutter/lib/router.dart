@@ -3,6 +3,7 @@ import "package:flixur/routes/startup/server_url.dart";
 import "package:flixur/routes/startup/setup.dart";
 import "package:flixur/storage.dart";
 import "package:flixur/ui/main_nav/common.dart";
+import "package:flixur/ui/scrollbar.dart" show AppKeyboardDismissScrollBehavior;
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -57,8 +58,11 @@ final router = GoRouter(
     ),
     // nav shell for the main navigation bars
     StatefulShellRoute.indexedStack(
-      builder: (_, _, navigationShell) =>
-          MainNavWrapper(navShell: navigationShell),
+      builder: (_, _, navigationShell) => ScrollConfiguration(
+        // dismiss the keyboard when scrolling inside the page
+        behavior: const AppKeyboardDismissScrollBehavior(),
+        child: MainNavWrapper(navShell: navigationShell),
+      ),
       branches: [for (final section in mainNavSections) section.toBranch()],
     ),
   ],
