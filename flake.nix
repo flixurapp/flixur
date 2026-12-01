@@ -304,13 +304,13 @@
             ];
             text = ''
               ${setup}
-              govendor
 
               go generate ./server/...
 
               proto
               #tygo
               openapi
+              govendor
 
               # flutter stuff
               cd flutter
