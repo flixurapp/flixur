@@ -1,0 +1,42 @@
+AuthorName: Alex
+AuthorEmail: flixur@xela.codes
+SourceCode: https://forge.xela.codes/xela/flixur
+IssueTracker: https://forge.xela.codes/xela/flixur/issues
+AutoName: flixur
+License: AGPL-3.0-only
+Categories:
+  - Internet
+  - Multimedia
+
+RepoType: git
+Repo: https://forge.xela.codes/xela/flixur.git
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+UpdateCheckData: 'flutter/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+'
+
+Summary: Flixur Client
+Description: |-
+  //TODO:
+  add
+
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    output: flutter/build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      - flutter@3.47.4
+    rm:
+      - flutter/ios
+      - flutter/linux
+      - flutter/macos
+      - flutter/web
+      - flutter/windows
+    build:
+      - cd flutter
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+      - $$flutter$$/bin/flutter build apk --release
