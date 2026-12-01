@@ -72,4 +72,7 @@ service FlixurPluginService {
 
   // Feature: Artist Covers
   rpc ArtistCovers(music_features.ArtistCoversRequest) returns (music_features.ArtistCoversResponse);
+
+  // Feature: Album Covers
+  rpc AlbumCovers(music_features.AlbumCoversRequest) returns (music_features.AlbumCoversResponse);
 }

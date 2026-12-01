@@ -273,7 +273,7 @@ const file_plugins_proto_rawDesc = "" +
 	"\x13FEATURE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16FEATURE_MUSIC_METADATA\x10\x01\x12\x19\n" +
 	"\x15FEATURE_ARTIST_COVERS\x10\x02\x12\x18\n" +
-	"\x14FEATURE_ALBUM_COVERS\x10\x032\xf1\x06\n" +
+	"\x14FEATURE_ALBUM_COVERS\x10\x032\xd7\a\n" +
 	"\x13FlixurPluginService\x12A\n" +
 	"\x04Init\x12\x1b.flixur.plugins.InitRequest\x1a\x1c.flixur.plugins.InitResponse\x12_\n" +
 	"\x0eSettingsUpdate\x12%.flixur.plugins.SettingsUpdateRequest\x1a&.flixur.plugins.SettingsUpdateResponse\x12^\n" +
@@ -283,7 +283,8 @@ const file_plugins_proto_rawDesc = "" +
 	"\vAlbumSearch\x12).flixur.music_features.AlbumSearchRequest\x1a*.flixur.music_features.AlbumSearchResponse\x12[\n" +
 	"\bTrackGet\x12&.flixur.music_features.TrackGetRequest\x1a'.flixur.music_features.TrackGetResponse\x12d\n" +
 	"\vTrackSearch\x12).flixur.music_features.TrackSearchRequest\x1a*.flixur.music_features.TrackSearchResponse\x12g\n" +
-	"\fArtistCovers\x12*.flixur.music_features.ArtistCoversRequest\x1a+.flixur.music_features.ArtistCoversResponseB.Z,forge.xela.codes/xela/flixur/pluginkit/protob\x06proto3"
+	"\fArtistCovers\x12*.flixur.music_features.ArtistCoversRequest\x1a+.flixur.music_features.ArtistCoversResponse\x12d\n" +
+	"\vAlbumCovers\x12).flixur.music_features.AlbumCoversRequest\x1a*.flixur.music_features.AlbumCoversResponseB.Z,forge.xela.codes/xela/flixur/pluginkit/protob\x06proto3"
 
 var (
 	file_plugins_proto_rawDescOnce sync.Once
@@ -315,13 +316,15 @@ var file_plugins_proto_goTypes = []any{
 	(*TrackGetRequest)(nil),        // 12: flixur.music_features.TrackGetRequest
 	(*TrackSearchRequest)(nil),     // 13: flixur.music_features.TrackSearchRequest
 	(*ArtistCoversRequest)(nil),    // 14: flixur.music_features.ArtistCoversRequest
-	(*ArtistGetResponse)(nil),      // 15: flixur.music_features.ArtistGetResponse
-	(*ArtistSearchResponse)(nil),   // 16: flixur.music_features.ArtistSearchResponse
-	(*AlbumGetResponse)(nil),       // 17: flixur.music_features.AlbumGetResponse
-	(*AlbumSearchResponse)(nil),    // 18: flixur.music_features.AlbumSearchResponse
-	(*TrackGetResponse)(nil),       // 19: flixur.music_features.TrackGetResponse
-	(*TrackSearchResponse)(nil),    // 20: flixur.music_features.TrackSearchResponse
-	(*ArtistCoversResponse)(nil),   // 21: flixur.music_features.ArtistCoversResponse
+	(*AlbumCoversRequest)(nil),     // 15: flixur.music_features.AlbumCoversRequest
+	(*ArtistGetResponse)(nil),      // 16: flixur.music_features.ArtistGetResponse
+	(*ArtistSearchResponse)(nil),   // 17: flixur.music_features.ArtistSearchResponse
+	(*AlbumGetResponse)(nil),       // 18: flixur.music_features.AlbumGetResponse
+	(*AlbumSearchResponse)(nil),    // 19: flixur.music_features.AlbumSearchResponse
+	(*TrackGetResponse)(nil),       // 20: flixur.music_features.TrackGetResponse
+	(*TrackSearchResponse)(nil),    // 21: flixur.music_features.TrackSearchResponse
+	(*ArtistCoversResponse)(nil),   // 22: flixur.music_features.ArtistCoversResponse
+	(*AlbumCoversResponse)(nil),    // 23: flixur.music_features.AlbumCoversResponse
 }
 var file_plugins_proto_depIdxs = []int32{
 	6,  // 0: flixur.plugins.InitResponse.groups:type_name -> flixur.settings.SettingsGroup
@@ -336,17 +339,19 @@ var file_plugins_proto_depIdxs = []int32{
 	12, // 9: flixur.plugins.FlixurPluginService.TrackGet:input_type -> flixur.music_features.TrackGetRequest
 	13, // 10: flixur.plugins.FlixurPluginService.TrackSearch:input_type -> flixur.music_features.TrackSearchRequest
 	14, // 11: flixur.plugins.FlixurPluginService.ArtistCovers:input_type -> flixur.music_features.ArtistCoversRequest
-	2,  // 12: flixur.plugins.FlixurPluginService.Init:output_type -> flixur.plugins.InitResponse
-	4,  // 13: flixur.plugins.FlixurPluginService.SettingsUpdate:output_type -> flixur.plugins.SettingsUpdateResponse
-	15, // 14: flixur.plugins.FlixurPluginService.ArtistGet:output_type -> flixur.music_features.ArtistGetResponse
-	16, // 15: flixur.plugins.FlixurPluginService.ArtistSearch:output_type -> flixur.music_features.ArtistSearchResponse
-	17, // 16: flixur.plugins.FlixurPluginService.AlbumGet:output_type -> flixur.music_features.AlbumGetResponse
-	18, // 17: flixur.plugins.FlixurPluginService.AlbumSearch:output_type -> flixur.music_features.AlbumSearchResponse
-	19, // 18: flixur.plugins.FlixurPluginService.TrackGet:output_type -> flixur.music_features.TrackGetResponse
-	20, // 19: flixur.plugins.FlixurPluginService.TrackSearch:output_type -> flixur.music_features.TrackSearchResponse
-	21, // 20: flixur.plugins.FlixurPluginService.ArtistCovers:output_type -> flixur.music_features.ArtistCoversResponse
-	12, // [12:21] is the sub-list for method output_type
-	3,  // [3:12] is the sub-list for method input_type
+	15, // 12: flixur.plugins.FlixurPluginService.AlbumCovers:input_type -> flixur.music_features.AlbumCoversRequest
+	2,  // 13: flixur.plugins.FlixurPluginService.Init:output_type -> flixur.plugins.InitResponse
+	4,  // 14: flixur.plugins.FlixurPluginService.SettingsUpdate:output_type -> flixur.plugins.SettingsUpdateResponse
+	16, // 15: flixur.plugins.FlixurPluginService.ArtistGet:output_type -> flixur.music_features.ArtistGetResponse
+	17, // 16: flixur.plugins.FlixurPluginService.ArtistSearch:output_type -> flixur.music_features.ArtistSearchResponse
+	18, // 17: flixur.plugins.FlixurPluginService.AlbumGet:output_type -> flixur.music_features.AlbumGetResponse
+	19, // 18: flixur.plugins.FlixurPluginService.AlbumSearch:output_type -> flixur.music_features.AlbumSearchResponse
+	20, // 19: flixur.plugins.FlixurPluginService.TrackGet:output_type -> flixur.music_features.TrackGetResponse
+	21, // 20: flixur.plugins.FlixurPluginService.TrackSearch:output_type -> flixur.music_features.TrackSearchResponse
+	22, // 21: flixur.plugins.FlixurPluginService.ArtistCovers:output_type -> flixur.music_features.ArtistCoversResponse
+	23, // 22: flixur.plugins.FlixurPluginService.AlbumCovers:output_type -> flixur.music_features.AlbumCoversResponse
+	13, // [13:23] is the sub-list for method output_type
+	3,  // [3:13] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
 	3,  // [3:3] is the sub-list for extension extendee
 	0,  // [0:3] is the sub-list for field type_name

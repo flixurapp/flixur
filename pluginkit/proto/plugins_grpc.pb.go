@@ -28,6 +28,7 @@ const (
 	FlixurPluginService_TrackGet_FullMethodName       = "/flixur.plugins.FlixurPluginService/TrackGet"
 	FlixurPluginService_TrackSearch_FullMethodName    = "/flixur.plugins.FlixurPluginService/TrackSearch"
 	FlixurPluginService_ArtistCovers_FullMethodName   = "/flixur.plugins.FlixurPluginService/ArtistCovers"
+	FlixurPluginService_AlbumCovers_FullMethodName    = "/flixur.plugins.FlixurPluginService/AlbumCovers"
 )
 
 // FlixurPluginServiceClient is the client API for FlixurPluginService service.
@@ -56,6 +57,8 @@ type FlixurPluginServiceClient interface {
 	TrackSearch(ctx context.Context, in *TrackSearchRequest, opts ...grpc.CallOption) (*TrackSearchResponse, error)
 	// Feature: Artist Covers
 	ArtistCovers(ctx context.Context, in *ArtistCoversRequest, opts ...grpc.CallOption) (*ArtistCoversResponse, error)
+	// Feature: Album Covers
+	AlbumCovers(ctx context.Context, in *AlbumCoversRequest, opts ...grpc.CallOption) (*AlbumCoversResponse, error)
 }
 
 type flixurPluginServiceClient struct {
@@ -156,6 +159,16 @@ func (c *flixurPluginServiceClient) ArtistCovers(ctx context.Context, in *Artist
 	return out, nil
 }
 
+func (c *flixurPluginServiceClient) AlbumCovers(ctx context.Context, in *AlbumCoversRequest, opts ...grpc.CallOption) (*AlbumCoversResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AlbumCoversResponse)
+	err := c.cc.Invoke(ctx, FlixurPluginService_AlbumCovers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FlixurPluginServiceServer is the server API for FlixurPluginService service.
 // All implementations must embed UnimplementedFlixurPluginServiceServer
 // for forward compatibility.
@@ -182,6 +195,8 @@ type FlixurPluginServiceServer interface {
 	TrackSearch(context.Context, *TrackSearchRequest) (*TrackSearchResponse, error)
 	// Feature: Artist Covers
 	ArtistCovers(context.Context, *ArtistCoversRequest) (*ArtistCoversResponse, error)
+	// Feature: Album Covers
+	AlbumCovers(context.Context, *AlbumCoversRequest) (*AlbumCoversResponse, error)
 	mustEmbedUnimplementedFlixurPluginServiceServer()
 }
 
@@ -218,6 +233,9 @@ func (UnimplementedFlixurPluginServiceServer) TrackSearch(context.Context, *Trac
 }
 func (UnimplementedFlixurPluginServiceServer) ArtistCovers(context.Context, *ArtistCoversRequest) (*ArtistCoversResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ArtistCovers not implemented")
+}
+func (UnimplementedFlixurPluginServiceServer) AlbumCovers(context.Context, *AlbumCoversRequest) (*AlbumCoversResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AlbumCovers not implemented")
 }
 func (UnimplementedFlixurPluginServiceServer) mustEmbedUnimplementedFlixurPluginServiceServer() {}
 func (UnimplementedFlixurPluginServiceServer) testEmbeddedByValue()                             {}
@@ -402,6 +420,24 @@ func _FlixurPluginService_ArtistCovers_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FlixurPluginService_AlbumCovers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AlbumCoversRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FlixurPluginServiceServer).AlbumCovers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FlixurPluginService_AlbumCovers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FlixurPluginServiceServer).AlbumCovers(ctx, req.(*AlbumCoversRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FlixurPluginService_ServiceDesc is the grpc.ServiceDesc for FlixurPluginService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -444,6 +480,10 @@ var FlixurPluginService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ArtistCovers",
 			Handler:    _FlixurPluginService_ArtistCovers_Handler,
+		},
+		{
+			MethodName: "AlbumCovers",
+			Handler:    _FlixurPluginService_AlbumCovers_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
