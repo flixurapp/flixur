@@ -175,10 +175,13 @@ class const MainNavWrapper({
     _syncActiveSection();
 
     // top nav handles the safe area, so pages shouldnt pad themselves
-    final shell = MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      child: navShell,
+    // a builder is needed so the mediaquery is read below the scaffold
+    final shell = Builder(
+      builder: (context) => MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        child: navShell,
+      ),
     );
 
     // landscape gets a side navbar instead of the bottom one
@@ -205,7 +208,7 @@ class const MainNavWrapper({
     }
 
     // mobile layout
-    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final keyboardOpen = View.of(context).viewInsets.bottom > 0;
     return Scaffold(
       backgroundColor: backgroundColor,
       extendBody: true,
