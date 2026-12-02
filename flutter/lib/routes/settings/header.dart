@@ -255,15 +255,18 @@ class const _SyncButton() extends HookWidget {
 
     final (icon, color, tooltip) = switch (state) {
       SyncOffline() => (
+        // Iconify("cloud-slash")
         "cloud-slash",
         context.colors.error,
         t.routes.settings.sync_offline as String?,
       ),
       SyncError(:final message) => (
+        // Iconify("exclamation-mark")
         "exclamation-mark",
         context.colors.warn,
         message,
       ),
+      // Iconify("arrows-clockwise")
       _ => ("arrows-clockwise", null, null),
     };
 

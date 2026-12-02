@@ -144,9 +144,9 @@ class const MainNavTop({super.key}) extends HookWidget {
                           child: ValueListenableBuilder(
                             valueListenable:
                                 TitlebarManager.isMaximizedNotifier,
-                            builder: (context, maximized, _) => Iconify(
-                              maximized ? "corners-in" : "corners-out",
-                            ),
+                            builder: (context, maximized, _) => maximized
+                                ? const Iconify("corners-in")
+                                : const Iconify("corners-out"),
                           ),
                         ),
                         _MainNavTopButton(

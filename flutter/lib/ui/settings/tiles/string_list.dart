@@ -196,7 +196,10 @@ class const SettingsTileStringList(
       ),
       trailing: IconButton(
         onPressed: () => expanded.value = !expanded.value,
-        icon: Iconify(expanded.value ? "check" : "pencil-simple", size: 24),
+        icon: expanded.value
+            ? const Iconify("check")
+            : const Iconify("pencil-simple"),
+        iconSize: 24,
         tooltip: expanded.value ? t.btn_save : t.btn_edit,
       ),
     );
