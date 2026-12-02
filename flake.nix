@@ -301,6 +301,7 @@
               commands.tygo
               commands.openapi
               commands.flutter-wrapped
+              pkgs-unstable.flutter.dart
             ];
             text = ''
               ${setup}
@@ -316,6 +317,9 @@
               cd flutter
 
               flutter pub get
+
+              # run custom dart tools
+              dart tool/gen_icons.dart
 
               # slang maps config is derived from the (map) markers in the base locale
               maps="$(yq -c '[paths(type == "object" and length > 0) | select(.[0] | type == "string") | select(.[-1] | test("\\(map[,)]")) | join(".") | sub("\\(.*$"; "")] | unique' assets/translations/en.yaml)"

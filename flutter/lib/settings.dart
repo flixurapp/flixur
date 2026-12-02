@@ -8,6 +8,7 @@ import "package:flixur/api.dart";
 import "package:flixur/gen/strings.g.dart";
 import "package:flixur/hooks.dart";
 import "package:flixur/storage.dart";
+import "package:flixur/ui/icons.dart";
 import "package:flixur/ui/settings/values.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
@@ -145,9 +146,25 @@ abstract class Settings {
       }
     });
 
+    // warm icon cache
+    warmIcons();
+
     // sync with the server on startup
     unawaited(sync());
   }
+
+  /// Runs [cacheWarmIcons] on the settings definitions.
+  static void warmIcons() => cacheWarmIcons([
+    for (final group in groups ?? const <SettingsGroup>[]) ?group.icon,
+    for (final definition in definitions ?? const <SettingsDefinition>[]) ...[
+      for (final choice
+          in definition.enum_?.choices ?? const <SettingsChoice>[])
+        ?choice.icon,
+      for (final choice
+          in definition.stringList?.choices ?? const <SettingsChoice>[])
+        ?choice.icon,
+    ],
+  ]);
 
   /// Refresh the current setting overrides and notify listeners.
   static void _refreshOverrides() {
@@ -214,6 +231,9 @@ abstract class Settings {
           // persist for offline use
           await _box.put(_definitionsKey, definitions);
           await _box.put(_groupsKey, groups);
+
+          // warm any new icons
+          warmIcons();
         case ApiFailure():
           failure ??= defs;
       }
