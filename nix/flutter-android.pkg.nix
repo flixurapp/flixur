@@ -109,7 +109,7 @@ let
     name = "flixur-flutter-gradle-deps";
     src = gradleDepsSrc;
 
-    outputHash = lib.fakeHash;
+    outputHash = "sha256-QseqHO7p5XtW0sQB3HsHV0ywyp8VPgvSUWnTKzkuw54=";
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
 
