@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:flixur/api.dart";
 import "package:flixur/hive/hive_adapters.dart";
 import "package:flixur/router.dart";
@@ -10,6 +12,7 @@ import "package:flixur/ui/main_nav/common.dart";
 import "package:flixur/ui/main_nav/top.dart";
 import "package:flixur/ui/scrollbar.dart";
 import "package:flixur/utils.dart";
+import "package:flutter_single_instance/flutter_single_instance.dart";
 import "package:flutter_web_plugins/url_strategy.dart";
 import "package:fuse_dart/fuse_dart.dart";
 import "package:material_ui/material_ui.dart";
@@ -20,6 +23,17 @@ void main() async {
   usePathUrlStrategy();
   // ensure flutter bindings are initialized
   WidgetsFlutterBinding.ensureInitialized();
+
+  // enable single instance in debug mode
+  FlutterSingleInstance.debugMode = false;
+  // if another instance is already running, focus it and exit
+  if (!await FlutterSingleInstance().isFirstInstance()) {
+    final err = await FlutterSingleInstance().focus();
+    if (err != null) {
+      stderr.writeln("failed to focus running instance: $err");
+    }
+    exit(0);
+  }
 
   // configure fuse
   Fuse.config
