@@ -1,0 +1,19 @@
+# Launcher icon config, regeneraetd by `just icons`.
+icons_launcher:
+  image_path: "tool/icons/icon-bg.png"
+  platforms:
+    android:
+      enable: true
+      image_path: "tool/icons/icon-bg.png"
+      adaptive_background_color: "#21252D"
+      adaptive_foreground_image: "tool/icons/icon-foreground.png"
+      adaptive_monochrome_image: "tool/icons/icon-monochrome.png"
+    ios:
+      enable: true
+      image_path: "tool/icons/icon-bg.png"
+      dark_path: "tool/icons/icon-bg.png"
+      tinted_path: "tool/icons/icon-tinted.png"
+    web:
+      enable: true
+      image_path: "tool/icons/icon.png"
+      favicon_path: "tool/icons/icon.png"

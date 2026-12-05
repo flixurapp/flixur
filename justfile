@@ -6,6 +6,10 @@ clean:
 generate:
     nix run .#generate
 
+# Regenerate app icons.
+icons:
+    nix run .#icons
+
 # Run repo-wide test suite.
 test:
     nix run .#test-server
