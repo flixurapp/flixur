@@ -21,4 +21,4 @@ android-emulator:
 # Run the flutter app on the Android emulator in debug mode.
 # Start the emulator first with `android-emulator`.
 android:
-    cd flutter && nix run .#flutter-wrapped -- run -d android
+    cd flutter && nix run .#flutter-android -- run -d android

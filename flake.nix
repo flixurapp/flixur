@@ -128,6 +128,39 @@
           cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
         '';
 
+        mkFlutterWrapped =
+          {
+            android ? false,
+          }:
+          let
+            androidExports = lib.optionals android [
+              ''export ANDROID_HOME="${android-sdk.dev}/libexec/android-sdk"''
+              ''export ANDROID_SDK_ROOT="$ANDROID_HOME"''
+              ''export JAVA_HOME="${pkgs-unstable.jdk17_headless.home}"''
+              ''export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"''
+            ];
+          in
+          pkgs.writeShellApplication {
+            name = "flutter";
+            # shim must stay first
+            runtimeInputs = [
+              pkgConfigShim
+              pkgs-unstable.flutter
+            ];
+            text = ''
+              # export flags required by pkg-config
+              export NIX_CFLAGS_COMPILE="${pkgConfigCflags} ''${NIX_CFLAGS_COMPILE:-}"
+              export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_gnu="$NIX_CFLAGS_COMPILE"
+              export NIX_LDFLAGS="${pkgConfigLdflags} ''${NIX_LDFLAGS:-}"
+              export NIX_LDFLAGS_x86_64_unknown_linux_gnu="$NIX_LDFLAGS"
+
+              # android dev targets (flutter run -d android)
+              ${lib.concatStringsSep "\n" androidExports}
+
+              exec flutter "$@"
+            '';
+          };
+
         commands = {
           # android emulator for local flutter testing
           android-emulator = android-emulator;
@@ -463,30 +496,8 @@
               done
             '';
           };
-          # wrapped flutter command for debug builds
-          flutter-wrapped = pkgs.writeShellApplication {
-            name = "flutter";
-            # shim must stay first
-            runtimeInputs = [
-              pkgConfigShim
-              pkgs-unstable.flutter
-            ];
-            text = ''
-              # export flags required by pkg-config
-              export NIX_CFLAGS_COMPILE="${pkgConfigCflags} ''${NIX_CFLAGS_COMPILE:-}"
-              export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_gnu="$NIX_CFLAGS_COMPILE"
-              export NIX_LDFLAGS="${pkgConfigLdflags} ''${NIX_LDFLAGS:-}"
-              export NIX_LDFLAGS_x86_64_unknown_linux_gnu="$NIX_LDFLAGS"
-
-              # add android dev targets (flutter run -d android)
-              export ANDROID_HOME="${android-sdk.dev}/libexec/android-sdk"
-              export ANDROID_SDK_ROOT="$ANDROID_HOME"
-              export JAVA_HOME="${pkgs-unstable.jdk17_headless.home}"
-              export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-
-              exec flutter "$@"
-            '';
-          };
+          flutter-wrapped = mkFlutterWrapped { };
+          flutter-android = mkFlutterWrapped { android = true; };
           test-pluginkit = pkgs.writeShellApplication {
             name = "test-pluginkit";
             runtimeInputs = [ pkgs.go ];
@@ -535,6 +546,7 @@
             flixur-flutter-android
             android-emulator
             ;
+          inherit (commands) flutter-android;
           default = flixur-server;
         };
 
@@ -545,7 +557,6 @@
         devShells.default = pkgs.mkShell {
           buildInputs = [
             commands.flutter-wrapped
-            commands.android-emulator
             pkgs-unstable.flutter.dart
           ];
         };
