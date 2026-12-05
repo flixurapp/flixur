@@ -437,36 +437,46 @@
               commands.flutter-wrapped
               pkgs-unstable.flutter.dart
             ];
-            text = ''
-              ${setup}
+            text =
+              let
+                bg = "#21252D";
+              in
+              ''
+                ${setup}
 
-              # render logo.svg variants for icons_launcher
-              tmp="$(mktemp -d)"
-              trap 'rm -rf "$tmp"' EXIT
-              out=flutter/tool/icons
-              mkdir -p "$out"
+                # render logo.svg variants for icons_launcher
+                tmp="$(mktemp -d)"
+                trap 'rm -rf "$tmp"' EXIT
+                out=flutter/tool/icons
+                mkdir -p "$out"
 
-              resvg --width 1024 --height 1024 logo.svg "$tmp/logo.png"
-              # trim to the glyph so compositions handle their own padding
-              magick "$tmp/logo.png" -trim +repage "$tmp/glyph.png"
-              # white glyph for the android themed / ios tinted icons
-              magick "$tmp/glyph.png" -fill white -colorize 100 "$tmp/glyph-white.png"
+                resvg --width 1024 --height 1024 logo.svg "$tmp/logo.png"
+                # trim to the glyph so compositions handle their own padding
+                magick "$tmp/logo.png" -trim +repage "$tmp/glyph.png"
+                # white glyph for the android themed / ios tinted icons
+                magick "$tmp/glyph.png" -fill white -colorize 100 "$tmp/glyph-white.png"
 
-              # 55% for glyph diagonal fits the adaptive icon's 66% safe-zone
-              magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-foreground.png"
-              magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-monochrome.png"
+                # 55% for glyph diagonal fits the adaptive icon's 66% safe-zone
+                magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-foreground.png"
+                magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-monochrome.png"
 
-              # 80% for full-canvas icons (web manifest, android legacy, ios)
-              magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon.png"
-              magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-tinted.png"
-              magick -size 1024x1024 xc:'#21252D' \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-bg.png"
+                # 80% for full-canvas icons (web manifest, android legacy, ios, windows, etc)
+                magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon.png"
+                magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-tinted.png"
+                magick -size 1024x1024 xc:'${bg}' \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-bg.png"
 
-              cd flutter
-              flutter pub get
-              # run the bin directly like build_runner in `generate`
-              icons_launcher_uri="$(yq -r '.packages[] | select(.name == "icons_launcher") | .rootUri' .dart_tool/package_config.json)"
-              dart --packages=.dart_tool/package_config.json "''${icons_launcher_uri#file://}/bin/create.dart"
-            '';
+                # macos rounded rect
+                magick -size 1024x1024 xc:none -fill '${bg}' -draw "roundrectangle 100,100 923,923 185,185" \( "$tmp/glyph.png" -resize 660x660 \) -gravity center -composite -depth 8 "$out/icon-macos.png"
+
+                # smaller icon for the linux gtk window
+                magick -size 512x512 xc:none \( "$tmp/glyph.png" -resize 410x410 \) -gravity center -composite -depth 8 flutter/assets/icon.png
+
+                cd flutter
+                flutter pub get
+                # run the bin directly like build_runner in `generate`
+                icons_launcher_uri="$(yq -r '.packages[] | select(.name == "icons_launcher") | .rootUri' .dart_tool/package_config.json)"
+                dart --packages=.dart_tool/package_config.json "''${icons_launcher_uri#file://}/bin/create.dart"
+              '';
           };
           # apply dart fixes
           dart-fix = pkgs.writeShellApplication {
