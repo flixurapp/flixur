@@ -82,7 +82,7 @@ abstract class Settings {
 
   static Future<void> init() async {
     // load all of the cached data from storage
-    _box = await Hive.openBox("settings");
+    _box = await Hive.openBoxSafe("settings");
 
     // definitions
     final storedDefinitions = _box.get(_definitionsKey) as List?;

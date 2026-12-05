@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:math";
 
 import "package:flixur/gen/icons.g.dart";
+import "package:flixur/storage.dart";
 import "package:flixur/utils.dart";
 import "package:hive_ce_flutter/hive_ce_flutter.dart";
 import "package:iconify_design/iconify_design.dart";
@@ -20,7 +21,7 @@ Future<void> initIconify() async {
   IconifyClientService.maxMemoryCacheIcons = 512;
 
   // open box and use it for the cache
-  final box = await Hive.openBox<String>(_boxName);
+  final box = await Hive.openBoxSafe<String>(_boxName);
   IconifyClientService.cacheGet = box.get;
   IconifyClientService.cacheSet = box.put;
 

@@ -1,4 +1,5 @@
 import "dart:convert";
+import "dart:io" show FileSystemException;
 import "dart:typed_data";
 
 import "package:flixur/utils.dart";
@@ -52,13 +53,37 @@ abstract class Storage {
     final encryptionKey = await _hiveEncryptionKey();
 
     // open both boxes
-    await Hive.openBox<String>(_coreBox);
-    await Hive.openBox<String>(
+    await Hive.openBoxSafe<String>(_coreBox);
+    await Hive.openBoxSafe<String>(
       _secureBox,
       encryptionCipher: encryptionKey == null
           ? null
           : HiveAesCipher(encryptionKey),
     );
+  }
+}
+
+extension SafeBoxOpen on HiveInterface {
+  /// Opens a box with retries. If it continues to fail, then exit the app.
+  Future<Box<E>> openBoxSafe<E>(
+    String name, {
+    HiveCipher? encryptionCipher,
+  }) async {
+    const attempts = 5;
+
+    for (var attempt = 1; ; attempt++) {
+      try {
+        return await openBox<E>(name, encryptionCipher: encryptionCipher);
+      } on FileSystemException catch (e) {
+        final isLocked = e.osError?.errorCode == 11; // EAGAIN: lock is held
+        if (!isLocked || attempt >= attempts) {
+          await fatalError(
+            "Could not open box '$name'. It may be locked by another process.",
+          );
+        }
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+    }
   }
 }
 
