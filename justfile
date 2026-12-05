@@ -9,3 +9,12 @@ generate:
 # Run repo-wide test suite.
 test:
     nix run .#test-server
+
+# Launch the Android emulator. Run `android` for the app.
+android-emulator:
+    nix run .#android-emulator
+
+# Run the flutter app on the Android emulator in debug mode.
+# Start the emulator first with `android-emulator`.
+android:
+    cd flutter && nix run .#flutter-wrapped -- run -d android

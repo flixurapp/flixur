@@ -110,9 +110,17 @@
           targetFlutterPlatform = "web";
         };
         flixur-flutter-android = pkgs-unstable.callPackage ./nix/flutter-android.pkg.nix {
+          inherit android-sdk;
           jdk = pkgs-unstable.jdk17_headless;
         };
         flixur-server = pkgs.callPackage ./nix/server.pkg.nix { frontendDir = flixur-flutter-web; };
+
+        # shared android sdk
+        android-sdk = pkgs-unstable.callPackage ./nix/android-sdk.nix { };
+        android-emulator = pkgs-unstable.callPackage ./nix/android-emulator.nix {
+          android-sdk = android-sdk.dev;
+          jdk = pkgs-unstable.jdk17_headless;
+        };
 
         # util to cd to root
         setup = ''
@@ -121,6 +129,8 @@
         '';
 
         commands = {
+          # android emulator for local flutter testing
+          android-emulator = android-emulator;
           # generators
           govendor = pkgs.writeShellApplication {
             name = "govendor";
@@ -426,6 +436,13 @@
               export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_gnu="$NIX_CFLAGS_COMPILE"
               export NIX_LDFLAGS="${pkgConfigLdflags} ''${NIX_LDFLAGS:-}"
               export NIX_LDFLAGS_x86_64_unknown_linux_gnu="$NIX_LDFLAGS"
+
+              # add android dev targets (flutter run -d android)
+              export ANDROID_HOME="${android-sdk.dev}/libexec/android-sdk"
+              export ANDROID_SDK_ROOT="$ANDROID_HOME"
+              export JAVA_HOME="${pkgs-unstable.jdk17_headless.home}"
+              export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+
               exec flutter "$@"
             '';
           };
@@ -475,6 +492,7 @@
             flixur-flutter-linux
             flixur-flutter-web
             flixur-flutter-android
+            android-emulator
             ;
           default = flixur-server;
         };
@@ -486,6 +504,7 @@
         devShells.default = pkgs.mkShell {
           buildInputs = [
             commands.flutter-wrapped
+            commands.android-emulator
             pkgs-unstable.flutter.dart
           ];
         };

@@ -4,7 +4,7 @@
   lib,
   stdenv,
   flutter,
-  androidenv,
+  android-sdk,
   jdk,
   cacert,
   runCommand,
@@ -25,27 +25,9 @@ let
           --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
       '';
 
-  # Android SDK components required by the app and its plugins:
-  # - platforms 35+36: the app uses flutter.compileSdkVersion (36) and the
-  #   jni/jni_flutter plugins pin compileSdk 35
-  # - build-tools 35+36: AGP default
-  # - NDK 28.2.13676358: flutter.ndkVersion (jni native build + lib stripping)
-  # - cmake 3.22.1: jni plugin externalNativeBuild
-  androidSdk =
-    ((androidenv.override { licenseAccepted = true; }).composeAndroidPackages {
-      platformVersions = [
-        "35"
-        "36"
-      ];
-      buildToolsVersions = [
-        "35.0.0"
-        "36.0.0"
-      ];
-      includeNDK = true;
-      ndkVersion = "28.2.13676358";
-      includeCmake = true;
-      cmakeVersions = [ "3.22.1" ];
-    }).androidsdk;
+  # Android SDK components (see nix/android-sdk.nix); the `build` variant is
+  # the one the gradle build needs, keeping the pinned gradleDeps hash stable.
+  androidSdk = android-sdk.build;
 
   # Only files that influence the gradle dependency set. App code is excluded
   # (a stub entrypoint is provided below), so code changes don't invalidate
