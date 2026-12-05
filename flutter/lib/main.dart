@@ -40,30 +40,37 @@ void main() async {
     ..ignoreDiacritics = true
     ..ignoreLocation = true;
 
-  //! A LOT OF THIS HAS TO BE INITIALIZED IN ORDER SO LOOK BEFORE REORDERING
+  // ! A LOT OF THIS HAS TO BE INITIALIZED IN ORDER SO LOOK BEFORE REORDERING
 
-  // setup translations
-  await LocaleSettings.useDeviceLocale();
+  try {
+    // setup translations
+    await LocaleSettings.useDeviceLocale();
 
-  // get package info
-  await AppInfo.init();
+    // get package info
+    await AppInfo.init();
 
-  // init hive and open boxes
-  await Storage.init();
-  await initIconify();
-  registerHiveAdapters();
+    // init hive and open boxes
+    await Storage.init();
+    await initIconify();
+    registerHiveAdapters();
 
-  // init API client
-  Api.init();
+    // init API client
+    Api.init();
 
-  // init server state manager
-  await ServerState.init();
+    // init server state manager
+    await ServerState.init();
 
-  // init settings manager
-  await Settings.init();
+    // init settings manager
+    await Settings.init();
 
-  // init title bar
-  await TitlebarManager.init();
+    // init title bar
+    await TitlebarManager.init();
+
+    // surface all startup errors
+    // ignore: avoid_catches_without_on_clauses
+  } catch (e) {
+    await fatalError("Failed to initialize: $e");
+  }
 
   runApp(TranslationProvider(child: const MainApp()));
 }

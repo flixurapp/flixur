@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:io";
 
 import "package:device_info_plus/device_info_plus.dart";
+import "package:flixur/fatal_alert/fatal_alert.dart";
 import "package:flutter/foundation.dart";
 import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
@@ -81,6 +82,20 @@ abstract class AppInfo {
 abstract class Images {
   // App logo.
   static Image get logo => Image.asset("assets/logo.png", fit: .contain);
+}
+
+/// Shows a native OS alert dialog with [message] and exits the process.
+/// Used for unrecoverable startup errors.
+Future<Never> fatalError(String message) async {
+  stderr.writeln("error: $message");
+  try {
+    await showFatalAlert(title: AppInfo.name, message: message);
+    // failed dialog should not stop the exit
+    // ignore: avoid_catches_without_on_clauses
+  } catch (e) {
+    stderr.writeln("error: could not show alert dialog: $e");
+  }
+  exit(1);
 }
 
 // ===========
