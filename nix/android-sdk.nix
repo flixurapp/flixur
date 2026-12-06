@@ -43,7 +43,7 @@ in
 
   dev = compose {
     includeEmulator = true;
-    # newest emulator in nixpkgs-unstable's androidenv repo.json (only the
+    # newest emulator in nixpkgs' androidenv repo.json (only the
     # 37.x line is still listed upstream)
     emulatorVersion = "37.3.9";
     includeSystemImages = true;

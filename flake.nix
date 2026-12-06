@@ -2,7 +2,7 @@
   description = "flixur project";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     go-overlay = {
@@ -32,6 +32,7 @@
         pkgs = import nixpkgs {
           inherit system;
           overlays = [ go-overlay.overlays.default ];
+          config.allowUnfree = true;
         };
         pkgs-unstable = import nixpkgs-unstable {
           inherit system;
@@ -86,40 +87,40 @@
         ) pkgConfigClosure;
 
         pkgConfigShim =
-          pkgs-unstable.runCommand "pkg-config-with-search-path"
+          pkgs.runCommand "pkg-config-with-search-path"
             {
-              nativeBuildInputs = [ pkgs-unstable.makeWrapper ];
+              nativeBuildInputs = [ pkgs.makeWrapper ];
             }
             ''
               mkdir --parents "$out/bin"
-              makeWrapper ${lib.getExe pkgs-unstable.pkg-config} "$out/bin/pkg-config" \
+              makeWrapper ${lib.getExe pkgs.pkg-config} "$out/bin/pkg-config" \
                 --prefix PKG_CONFIG_PATH : ${lib.concatStringsSep ":" pkgConfigSearchDirs}
             '';
 
         treefmtEval = treefmt-nix.lib.evalModule pkgs {
           imports = [ ./treefmt.nix ];
           # use the new dart version that the rest of the repo uses
-          settings.formatter.dart-format.command = "${pkgs-unstable.flutter.dart}/bin/dart";
+          settings.formatter.dart-format.command = "${pkgs.flutter.dart}/bin/dart";
         };
 
-        flixur-flutter-linux = pkgs-unstable.callPackage ./nix/flutter.pkg.nix {
+        flixur-flutter-linux = pkgs.callPackage ./nix/flutter.pkg.nix {
           inherit pkgConfigShim;
         };
-        flixur-flutter-web = pkgs-unstable.callPackage ./nix/flutter.pkg.nix {
+        flixur-flutter-web = pkgs.callPackage ./nix/flutter.pkg.nix {
           inherit pkgConfigShim;
           targetFlutterPlatform = "web";
         };
-        flixur-flutter-android = pkgs-unstable.callPackage ./nix/flutter-android.pkg.nix {
+        flixur-flutter-android = pkgs.callPackage ./nix/flutter-android.pkg.nix {
           inherit android-sdk;
-          jdk = pkgs-unstable.jdk17_headless;
+          jdk = pkgs.jdk17_headless;
         };
         flixur-server = pkgs.callPackage ./nix/server.pkg.nix { frontendDir = flixur-flutter-web; };
 
         # shared android sdk
-        android-sdk = pkgs-unstable.callPackage ./nix/android-sdk.nix { };
-        android-emulator = pkgs-unstable.callPackage ./nix/android-emulator.nix {
+        android-sdk = pkgs.callPackage ./nix/android-sdk.nix { };
+        android-emulator = pkgs.callPackage ./nix/android-emulator.nix {
           android-sdk = android-sdk.dev;
-          jdk = pkgs-unstable.jdk17_headless;
+          jdk = pkgs.jdk17_headless;
         };
 
         # util to cd to root
@@ -136,7 +137,7 @@
             androidExports = lib.optionals android [
               ''export ANDROID_HOME="${android-sdk.dev}/libexec/android-sdk"''
               ''export ANDROID_SDK_ROOT="$ANDROID_HOME"''
-              ''export JAVA_HOME="${pkgs-unstable.jdk17_headless.home}"''
+              ''export JAVA_HOME="${pkgs.jdk17_headless.home}"''
               ''for dir in "$ANDROID_HOME"/cmdline-tools/*/bin; do''
               ''export PATH="$dir:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"''
               "done"
@@ -147,7 +148,7 @@
             # shim must stay first
             runtimeInputs = [
               pkgConfigShim
-              pkgs-unstable.flutter
+              pkgs.flutter
             ];
             text = ''
               # export flags required by pkg-config
@@ -198,8 +199,9 @@
                 curl
                 diffutils
                 killport
+                # 26.11 froze at 7.22.0; keep the newer unstable generator
                 pkgs-unstable.openapi-generator-cli
-                pkgs-unstable.flutter
+                pkgs.flutter
               ];
               text = ''
                 ${setup}
@@ -234,7 +236,7 @@
                   exit 0
                 fi
 
-                export DART_POST_PROCESS_FILE="${pkgs-unstable.flutter.dart}/bin/dart format"
+                export DART_POST_PROCESS_FILE="${pkgs.flutter.dart}/bin/dart format"
 
                 # keep dart-tool dir
                 dart_tool_tmp="$(mktemp -d)"
@@ -336,7 +338,7 @@
             name = "generate";
             runtimeInputs = [
               pkgConfigShim
-              pkgs-unstable.clang
+              pkgs.clang
               pkgs.lndir
               pkgs.ent-go
               pkgs.go
@@ -346,7 +348,7 @@
               commands.tygo
               commands.openapi
               commands.flutter-wrapped
-              pkgs-unstable.flutter.dart
+              pkgs.flutter.dart
             ];
             text = ''
               ${setup}
@@ -384,7 +386,7 @@
               # sdk summary is built without the flutter embedder and codegen
               # emits InvalidType for dart:ui types (Color, Brightness, ...)
               mirror=".dart_tool/codegen-dart"
-              flutter_sdk="${pkgs-unstable.flutter}"
+              flutter_sdk="${pkgs.flutter}"
               rm -rf "$mirror"
               mkdir -p "$mirror/bin/cache/pkg" "$mirror/bin/cache/dart-sdk"
               ln -sfn "$flutter_sdk/bin/cache/pkg/sky_engine" "$mirror/bin/cache/pkg/sky_engine"
@@ -437,7 +439,7 @@
               imagemagick
               yq
               commands.flutter-wrapped
-              pkgs-unstable.flutter.dart
+              pkgs.flutter.dart
             ];
             text =
               let
@@ -485,7 +487,7 @@
             name = "dart-fix";
             runtimeInputs = [
               commands.flutter-wrapped
-              pkgs-unstable.flutter.dart
+              pkgs.flutter.dart
             ];
             text = ''
               ${setup}
@@ -569,7 +571,7 @@
         devShells.default = pkgs.mkShell {
           buildInputs = [
             commands.flutter-wrapped
-            pkgs-unstable.flutter.dart
+            pkgs.flutter.dart
           ];
         };
 
