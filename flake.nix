@@ -137,7 +137,9 @@
               ''export ANDROID_HOME="${android-sdk.dev}/libexec/android-sdk"''
               ''export ANDROID_SDK_ROOT="$ANDROID_HOME"''
               ''export JAVA_HOME="${pkgs-unstable.jdk17_headless.home}"''
-              ''export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"''
+              ''for dir in "$ANDROID_HOME"/cmdline-tools/*/bin; do''
+              ''export PATH="$dir:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"''
+              "done"
             ];
           in
           pkgs.writeShellApplication {

@@ -18,7 +18,9 @@ writeShellApplication {
     export ANDROID_SDK_ROOT="$ANDROID_HOME"
     export JAVA_HOME="${jdk.home}"
     export ANDROID_AVD_HOME="''${ANDROID_AVD_HOME:-$HOME/.android/avd}"
-    export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+    for dir in "$ANDROID_HOME"/cmdline-tools/*/bin; do
+      export PATH="$dir:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+    done
 
     if [ ! -e "$ANDROID_AVD_HOME/${avdName}.avd" ] && [ ! -e "$ANDROID_AVD_HOME/${avdName}.ini" ]; then
       echo "Creating AVD '${avdName}' (${systemImage})..."
