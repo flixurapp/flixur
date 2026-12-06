@@ -4,3 +4,7 @@ build/
 test/
 */coverage.out
 .openapi-spec.cache
+
+# fastlane api keys
+*.p8
+.env

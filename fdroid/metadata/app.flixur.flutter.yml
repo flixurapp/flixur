@@ -14,11 +14,6 @@ AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
 UpdateCheckData: 'flutter/pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+'
 
-Summary: Flixur Client
-Description: |-
-  //TODO:
-  add
-
 CurrentVersion: 0.1.0
 CurrentVersionCode: 1
 

@@ -548,6 +548,36 @@
               flutter clean
             '';
           };
+
+          # regenerate store listing text
+          fastlane-gen = pkgs.writeShellApplication {
+            name = "fastlane-gen";
+            runtimeInputs = with pkgs; [
+              coreutils
+              nix
+            ];
+            text = ''
+              tmp="$(mktemp -d)"
+              trap 'rm -rf "$tmp"' EXIT
+
+              nix build .#fastlane-metadata --no-link --out-link "$tmp/out"
+
+              rm -rf fastlane/metadata
+              mkdir -p fastlane
+              cp -rL --no-preserve=mode "$tmp/out/." fastlane/
+            '';
+          };
+
+          # fastlane wrapper
+          fastlane = pkgs.writeShellApplication {
+            name = "fastlane";
+            runtimeInputs = [ pkgs.fastlane ];
+            text = ''
+              export FASTLANE_SKIP_UPDATE_CHECK=1
+              export FASTLANE_OPT_OUT_USAGE=1
+              exec fastlane "$@"
+            '';
+          };
         };
 
       in
@@ -560,6 +590,7 @@
             flixur-flutter-android
             android-emulator
             ;
+          fastlane-metadata = pkgs.callPackage ./fastlane/gen.nix { };
           inherit (commands) flutter-android;
           default = flixur-server;
         };
@@ -572,6 +603,7 @@
           buildInputs = [
             commands.flutter-wrapped
             pkgs.flutter.dart
+            commands.fastlane
           ];
         };
 

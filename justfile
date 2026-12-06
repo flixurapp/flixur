@@ -22,3 +22,21 @@ android-emulator:
 # Start the emulator first with `android-emulator`.
 android:
     cd flutter && nix run .#flutter-android -- run -d emulator
+
+# Regenerate store-listing text files from fastlane/locales/*.nix.
+fastlane-gen:
+    nix run .#fastlane-gen
+
+# Used to push store listing metadata to App Store Connect.
+# Usage: just fastlane metadata:upload
+fastlane *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -n "${ASC_KEY_ID:-}" ]; then
+        exec nix run .#fastlane -- {{ args }}
+    elif command -v op >/dev/null 2>&1 && [ -f .env ]; then
+        exec op run --env-file=.env -- nix run .#fastlane -- {{ args }}
+    else
+        echo "error: no ASC credentials" >&2
+        exit 1
+    fi
