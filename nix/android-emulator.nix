@@ -27,6 +27,8 @@ writeShellApplication {
       mkdir --parents "$ANDROID_AVD_HOME"
       # 'no' answers the custom hardware profile prompt
       echo no | avdmanager create avd --name ${avdName} --device pixel_5 --package "${systemImage}"
+      # enable the physical keyboard
+      sed --in-place 's/^hw\.keyboard=no$/hw.keyboard=yes/' "$ANDROID_AVD_HOME/${avdName}.avd/config.ini"
     fi
 
     echo "Booting emulator '${avdName}' (adb: adb devices)..."
