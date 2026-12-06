@@ -28,7 +28,7 @@ dependencies:
   flutter_single_instance:
     git:
       url: https://github.com/itzTheMeow/flutter_single_instance.git
-      ref: 1a6a12305d2840e7620f4dbcdb47ee7e826b78d3
+      ref: 2de054d1e5a8ad9cbbd1dadfcc944240e9db15b4
   flutter_web_plugins:
     sdk: flutter
   fuse_dart: ^2.0.1
