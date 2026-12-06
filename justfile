@@ -28,14 +28,19 @@ fastlane-gen:
     nix run .#fastlane-gen
 
 # Used to push store listing metadata to App Store Connect.
-# Usage: just fastlane metadata:upload
+# Defaults to `upload` when no lane is given.
 fastlane *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    if [ -n "{{ args }}" ]; then
+        set -- {{ args }}
+    else
+        set -- upload
+    fi
     if [ -n "${ASC_KEY_ID:-}" ]; then
-        exec nix run .#fastlane -- {{ args }}
+        exec nix run .#fastlane -- "$@"
     elif command -v op >/dev/null 2>&1 && [ -f .env ]; then
-        exec op run --env-file=.env -- nix run .#fastlane -- {{ args }}
+        exec op run --env-file=.env -- nix run .#fastlane -- "$@"
     else
         echo "error: no ASC credentials" >&2
         exit 1

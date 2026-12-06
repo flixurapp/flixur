@@ -1,14 +1,33 @@
+require "deliver/upload_metadata"
+
+module ::Deliver
+  class UploadMetadata
+    alias_method :original_review_attachment_file, :review_attachment_file
+
+    def review_attachment_file(version)
+      original_review_attachment_file(version)
+    rescue RuntimeError => e
+      raise unless e.message == "No data"
+      UI.message("No App Review Information on App Store Connect yet, skipping attachment cleanup")
+    end
+  end
+end
+
 default_platform(:ios)
 
-platform :ios do
-  desc "Push listing metadata to App Store Connect"
-  lane :upload do
-    deliver(
-      api_key: asc_api_key,
-      skip_binary_upload: true,
-      skip_screenshots: true # remove once screenshots are added
-    )
-  end
+desc "Push listing metadata to App Store Connect"
+lane :upload do
+  pubspec = File.read(File.expand_path("../flutter/pubspec.yaml", __dir__))
+  app_version = pubspec[/^version:\s*(.+)\+/, 1]
+
+  deliver(
+    api_key: asc_api_key,
+    app_version: app_version,
+    skip_binary_upload: true,
+    skip_screenshots: true, # remove once screenshots are added
+    force: true,
+    run_precheck_before_submit: false
+  )
 end
 
 def asc_api_key
@@ -16,7 +35,7 @@ def asc_api_key
     app_store_connect_api_key(
       key_id: ENV.fetch("ASC_KEY_ID"),
       issuer_id: ENV.fetch("ASC_ISSUER_ID"),
-      key: ENV.fetch("ASC_P8")
+      key_content: ENV.fetch("ASC_P8")
     )
   else
     app_store_connect_api_key(
