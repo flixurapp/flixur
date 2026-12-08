@@ -11,7 +11,7 @@ icons_launcher:
     ios:
       enable: true
       image_path: "tool/icons/icon-bg.png"
-      dark_path: "tool/icons/icon-bg.png"
+      # no dark_path so iOS will generate its own
       tinted_path: "tool/icons/icon-tinted.png"
     web:
       enable: true

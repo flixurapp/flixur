@@ -464,10 +464,10 @@
                 magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-foreground.png"
                 magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 560x560 \) -gravity center -composite -depth 8 "$out/icon-monochrome.png"
 
-                # 80% for full-canvas icons (web manifest, android legacy, ios, windows, etc)
-                magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon.png"
-                magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-tinted.png"
-                magick -size 1024x1024 xc:'${bg}' \( "$tmp/glyph.png" -resize 820x820 \) -gravity center -composite -depth 8 "$out/icon-bg.png"
+                # 75% for full-canvas icons (web manifest, android legacy, ios, windows, etc)
+                magick -size 1024x1024 xc:none \( "$tmp/glyph.png" -resize 768x768 \) -gravity center -composite -depth 8 "$out/icon.png"
+                magick -size 1024x1024 xc:none \( "$tmp/glyph-white.png" -resize 768x768 \) -gravity center -composite -depth 8 "$out/icon-tinted.png"
+                magick -size 1024x1024 xc:'${bg}' \( "$tmp/glyph.png" -resize 768x768 \) -gravity center -composite -depth 8 "$out/icon-bg.png"
 
                 # macos rounded rect
                 magick -size 1024x1024 xc:none -fill '${bg}' -draw "roundrectangle 100,100 923,923 185,185" \( "$tmp/glyph.png" -resize 660x660 \) -gravity center -composite -depth 8 "$out/icon-macos.png"
