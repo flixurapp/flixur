@@ -363,6 +363,9 @@
               # flutter stuff
               cd flutter
 
+              # sync hardcoded sdk version
+              sed -i 's/^FLUTTER_VERSION=.*/FLUTTER_VERSION="${pkgs.flutter.version}"/' ios/ci_scripts/ci_post_clone.sh
+
               flutter pub get
 
               # run custom dart tools
