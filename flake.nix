@@ -478,6 +478,9 @@
                 # smaller icon for the linux gtk window
                 magick -size 512x512 xc:none \( "$tmp/glyph.png" -resize 410x410 \) -gravity center -composite -depth 8 flutter/assets/icon.png
 
+                # ios universal icon
+                cp "$out/icon-bg.png" flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png
+
                 cd flutter
                 flutter pub get
                 # run the bin directly like build_runner in `generate`

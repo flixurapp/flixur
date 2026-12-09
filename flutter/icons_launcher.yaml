@@ -9,8 +9,8 @@ icons_launcher:
       adaptive_foreground_image: "tool/icons/icon-foreground.png"
       adaptive_monochrome_image: "tool/icons/icon-monochrome.png"
     ios:
-      enable: true
-      image_path: "tool/icons/icon-bg.png"
+      # this is generated on its own
+      enable: false
     web:
       enable: true
       image_path: "tool/icons/icon.png"
