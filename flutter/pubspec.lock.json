@@ -447,12 +447,12 @@
       "dependency": "direct main",
       "description": {
         "path": ".",
-        "ref": "2de054d1e5a8ad9cbbd1dadfcc944240e9db15b4",
-        "resolved-ref": "2de054d1e5a8ad9cbbd1dadfcc944240e9db15b4",
+        "ref": "234c94365519d7cd6f02be1606eca6043500e5c9",
+        "resolved-ref": "234c94365519d7cd6f02be1606eca6043500e5c9",
         "url": "https://github.com/itzTheMeow/flutter_single_instance.git"
       },
       "source": "git",
-      "version": "2.0.0"
+      "version": "1.7.0"
     },
     "flutter_svg": {
       "dependency": "transitive",
