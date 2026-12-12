@@ -480,6 +480,8 @@
 
                 # ios universal icon
                 cp "$out/icon-bg.png" flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png
+                # ios dark variant
+                cp "$out/icon.png" flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024-dark.png
 
                 cd flutter
                 flutter pub get
