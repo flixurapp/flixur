@@ -8,10 +8,7 @@ environment:
   sdk: 3.14.0
 
 dependencies:
-  adaptive_palette:
-    git:
-      url: https://github.com/HardikSJain/adaptive_palette.git
-      ref: 6ce72d42da0f15e8b9d8cc08b541726c1b6445cf
+  adaptive_palette: ^3.2.1
   built_value: ^8.13.0
   collection: ^1.19.1
   device_info_plus: ^13.2.0

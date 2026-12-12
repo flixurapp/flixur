@@ -13,13 +13,12 @@
     "adaptive_palette": {
       "dependency": "direct main",
       "description": {
-        "path": ".",
-        "ref": "6ce72d42da0f15e8b9d8cc08b541726c1b6445cf",
-        "resolved-ref": "6ce72d42da0f15e8b9d8cc08b541726c1b6445cf",
-        "url": "https://github.com/HardikSJain/adaptive_palette.git"
+        "name": "adaptive_palette",
+        "sha256": "d1c8d0479519b30bf47c0ccc405ce38d99367239ad1513874afd9905246ff14c",
+        "url": "https://pub.dev"
       },
-      "source": "git",
-      "version": "3.2.0"
+      "source": "hosted",
+      "version": "3.2.1"
     },
     "analyzer": {
       "dependency": "transitive",

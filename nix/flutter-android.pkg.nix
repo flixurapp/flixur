@@ -168,8 +168,6 @@ flutter.buildFlutterApplication {
   # must stay in sync with pubspec.lock, which gradleDeps resolves its
   # dependency set from
   pubspecLock = lib.importJSON ../flutter/pubspec.lock.json;
-  # hashes for git-sourced pub dependencies (see pubspec.lock.json)
-  gitHashes.adaptive_palette = "sha256-j9sVrgw8/UvW7oIJ/lNuzPCZjoiTVWovvI7Rq26RYG8=";
 
   # nixpkgs' buildFlutterApplication only implements linux/web build phases;
   # we reuse it for its offline pub-cache machinery (pubspecLock based) and
