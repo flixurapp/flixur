@@ -359,12 +359,11 @@ packages:
   flutter_single_instance:
     dependency: "direct main"
     description:
-      path: "."
-      ref: "234c94365519d7cd6f02be1606eca6043500e5c9"
-      resolved-ref: "234c94365519d7cd6f02be1606eca6043500e5c9"
-      url: "https://github.com/itzTheMeow/flutter_single_instance.git"
-    source: git
-    version: "1.7.0"
+      name: flutter_single_instance
+      sha256: df902206ce8e32a7eeb1083365343a540b4e9100d13763a6a5bf411e97f6a9b2
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   flutter_svg:
     dependency: transitive
     description:
