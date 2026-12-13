@@ -507,7 +507,10 @@
           # apply go fixes
           go-fix = pkgs.writeShellApplication {
             name = "go-fix";
-            runtimeInputs = [ pkgs.go ];
+            runtimeInputs = [
+              pkgs.go
+              pkgs.stdenv.cc
+            ];
             text = ''
               ${setup}
               for mod in server pluginkit plugin-example; do
@@ -522,7 +525,10 @@
           flutter-android = mkFlutterWrapped { android = true; };
           test-pluginkit = pkgs.writeShellApplication {
             name = "test-pluginkit";
-            runtimeInputs = [ pkgs.go ];
+            runtimeInputs = [
+              pkgs.go
+              pkgs.stdenv.cc
+            ];
             text = ''
               ${setup}
               cd pluginkit
@@ -532,7 +538,10 @@
           };
           test-server = pkgs.writeShellApplication {
             name = "test-server";
-            runtimeInputs = [ pkgs.go ];
+            runtimeInputs = [
+              pkgs.go
+              pkgs.stdenv.cc
+            ];
             text = ''
               ${setup}
               cd server

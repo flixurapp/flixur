@@ -46,7 +46,7 @@ func TestParseConfigDefaults(t *testing.T) {
 	// ensure no relevant env vars leak from the environment
 	for _, k := range os.Environ() {
 		if strings.HasPrefix(k, "FLIXUR_") {
-			key := strings.SplitN(k, "=", 2)[0]
+			key, _, _ := strings.Cut(k, "=")
 			os.Unsetenv(key)
 			t.Cleanup(func() { os.Setenv(key, strings.SplitN(k, "=", 2)[1]) })
 		}
